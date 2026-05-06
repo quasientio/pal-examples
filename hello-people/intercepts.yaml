@@ -1,0 +1,9 @@
+bundle: "greeting-monitor"
+defaults:
+  peer: "monitor"
+intercepts:
+  - target: com.quasient.pal.examples.HelloPeople.greet
+    type: BEFORE_ASYNC
+    callback:
+      class: com.quasient.pal.examples.GreetingMonitor
+      method: onGreet

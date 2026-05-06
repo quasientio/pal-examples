@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration debug="false" scan="false">
+
+    <appender name="cli" class="io.quasient.pal.common.logging.PeerFileAppender">
+        <file>logs/cli.log</file>
+        <encoder>
+            <pattern>%date %level [%thread][%logger{10}] %message%n</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="kafka" class="io.quasient.pal.common.logging.PeerFileAppender">
+        <file>logs/kafka-cli.log</file>
+        <encoder>
+            <pattern>%date %level [%thread][%logger{10}] %message%n</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="etcd" class="io.quasient.pal.common.logging.PeerFileAppender">
+        <file>logs/etcd-cli.log</file>
+        <encoder>
+            <pattern>%date %level [%thread][%logger{10}] %message%n</pattern>
+        </encoder>
+    </appender>
+
+    <logger name="io.quasient.pal" level="info" additivity="false">
+        <appender-ref ref="cli"/>
+    </logger>
+
+    <logger name="io.quasient.pal.serdes.kafka" level="info" additivity="false">
+        <appender-ref ref="cli"/>
+    </logger>
+
+    <logger name="io.quasient.pal.shd.apache.kafka" level="info" additivity="false">
+        <appender-ref ref="kafka"/>
+    </logger>
+
+    <logger name="io.quasient.pal.shd.io.etcd" level="info" additivity="false">
+        <appender-ref ref="etcd"/>
+    </logger>
+
+    <!-- Silence benign "Overriding roll length from existing metadata" warnings when
+         the CLI reader opens a queue whose roll cycle differs from Chronicle's default -->
+    <logger name="io.quasient.pal.shd.openhft.chronicle.queue.impl.single.SCQMeta" level="ERROR" additivity="false">
+        <appender-ref ref="cli"/>
+    </logger>
+
+    <root level="warn">
+        <appender-ref ref="cli"/>
+    </root>
+
+</configuration>

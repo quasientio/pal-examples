@@ -1,0 +1,14 @@
+bundle: "fraudwatch-intercepts"
+
+defaults:
+  peer: "controller"
+  priority: 0
+  callbackTimeout: "0s"
+
+intercepts:
+  # catch every call to DashboardController.submitManualTransaction
+  - target: com.quasient.pal.examples.fraudwatch.controller.DashboardController.submitManualTransaction
+    type: BEFORE
+    callback:
+      class: io.quasient.pal.pocs.controller.ControllerCallback
+      method: handle

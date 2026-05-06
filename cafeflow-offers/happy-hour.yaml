@@ -1,0 +1,13 @@
+bundle: "happy-hour"
+
+defaults:
+  peer: "offers"
+  callbackTimeout: "3s"
+  ttl: 1h
+
+intercepts:
+  - target: com.quasient.pal.examples.cafeflow.MenuItem.getPrice
+    type: AROUND
+    callback:
+      class: com.quasient.pal.examples.cafeflow.offers.HappyHourCallback
+      method: halfPrice
